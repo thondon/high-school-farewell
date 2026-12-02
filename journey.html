@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="th"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>High School Season | The Journey</title><meta name="description"
+    content="การเดินทางตลอดหกปีในรั้วมัธยม จากจุดเริ่มต้นในห้องเรียนออนไลน์ สู่เส้นทาง Cybersecurity การวิจัย และบทต่อไปของชีวิต"> <script>
+    (() => {
+      const root = document.documentElement;
+
+      root.classList.add("hss-loading");
+
+      window.hssBootTimer = window.setTimeout(() => {
+        root.classList.remove(
+          "hss-loading",
+          "hss-logo-ready",
+          "hss-revealing",
+          "hss-leaving"
+        );
+
+        root.classList.add("hss-boot-failed");
+      }, 12000);
+    })();
+  </script> <style>
+    html,
+    body {
+      background: #050507;
+    }
+
+    html.hss-loading::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 19999;
+      background: #d60813;
+      pointer-events: auto;
+    }
+
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 20000;
+
+      display: grid;
+      place-items: center;
+
+      background: #d60813;
+
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    html.hss-loading .page-loader {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .loader-content {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    html.hss-boot-failed .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  </style> <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet"><link rel="stylesheet" href="css/style.css"> <style>
+    
+
+    .journey-hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+
+      min-height: 480px;
+      padding-top: calc(var(--nav-height, 78px) + 100px);
+      padding-bottom: 90px;
+
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+      background:
+        radial-gradient(ellipse at 80% 15%,
+          rgba(229, 28, 44, 0.2),
+          transparent 34%),
+        radial-gradient(ellipse at 8% 90%,
+          rgba(232, 194, 125, 0.07),
+          transparent 30%),
+        linear-gradient(135deg,
+          #171015,
+          #09090c 64%);
+    }
+
+    .journey-hero::after {
+      position: absolute;
+      z-index: -1;
+      right: -10px;
+      bottom: -70px;
+
+      color: rgba(255, 255, 255, 0.025);
+
+      font-family: var(--font-display, Impact, sans-serif);
+      font-size: clamp(180px, 28vw, 400px);
+      line-height: 1;
+
+      content: "06";
+      pointer-events: none;
+    }
+
+    .journey-hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .journey-hero-title {
+      max-width: 1000px;
+      margin: 0;
+
+      color: #f7f5f4;
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: clamp(42px, 6vw, 78px);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 1.08;
+    }
+
+    .journey-hero-title span {
+      color: var(--red-light, #ff4452);
+    }
+
+    .journey-hero-description {
+      max-width: 720px;
+      margin: 22px 0 0;
+
+      color: var(--muted, #aaa9b1);
+      font-size: clamp(15px, 1.5vw, 17px);
+      line-height: 1.95;
+    }
+
+    .journey-hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      margin-top: 25px;
+    }
+
+    .journey-hero-meta span {
+      display: inline-flex;
+      align-items: center;
+
+      min-height: 30px;
+      padding: 5px 10px;
+
+      color: #ded5d7;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.035);
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+
+    
+
+    .journey-intro-grid {
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: clamp(35px, 6vw, 80px);
+      align-items: start;
+    }
+
+    .journey-intro-copy {
+      max-width: 720px;
+    }
+
+    .journey-intro-copy p:not(.eyebrow) {
+      margin: 18px 0 0;
+
+      color: var(--muted, #aaa9b1);
+      font-size: 15px;
+      line-height: 1.98;
+    }
+
+    .journey-intro-note {
+      position: relative;
+      padding: clamp(22px, 3vw, 32px);
+
+      border: 1px solid rgba(232, 194, 125, 0.2);
+
+      background:
+        radial-gradient(circle at 100% 0%,
+          rgba(229, 28, 44, 0.12),
+          transparent 42%),
+        #151419;
+    }
+
+    .journey-intro-note-label {
+      display: block;
+      margin-bottom: 13px;
+
+      color: var(--gold, #e8c27d);
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.17em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .journey-intro-note blockquote {
+      margin: 0;
+
+      color: #f2eef0;
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: clamp(21px, 2.5vw, 29px);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.45;
+    }
+
+    .journey-intro-note p {
+      margin: 15px 0 0;
+
+      color: #aaa5ab;
+      font-size: 13px;
+      line-height: 1.85;
+    }
+
+    
+
+    .season-navigation {
+      margin-top: 48px;
+      padding: 20px;
+
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #121217;
+    }
+
+    .season-navigation-label {
+      display: block;
+      margin-bottom: 13px;
+
+      color: #cfcace;
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .season-navigation-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .season-navigation-list a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-width: 65px;
+      min-height: 40px;
+      padding: 8px 12px;
+
+      color: #d6d0d3;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.035);
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.3;
+
+      transition:
+        color 200ms ease,
+        border-color 200ms ease,
+        background 200ms ease;
+    }
+
+    .season-navigation-list a:hover {
+      color: #fff;
+      border-color: var(--red, #e51c2c);
+      background: rgba(229, 28, 44, 0.13);
+    }
+
+    .season-navigation-list a:focus-visible {
+      outline: 2px solid var(--gold, #e8c27d);
+      outline-offset: 3px;
+    }
+
+    
+
+    .season-timeline {
+      position: relative;
+
+      display: grid;
+      gap: 32px;
+
+      margin-top: clamp(75px, 9vw, 120px);
+    }
+
+    .season-timeline::before {
+      position: absolute;
+      top: 30px;
+      bottom: 30px;
+      left: 19px;
+
+      width: 1px;
+
+      background: linear-gradient(180deg,
+          rgba(232, 194, 125, 0.55),
+          rgba(229, 28, 44, 0.65) 52%,
+          rgba(255, 255, 255, 0.12));
+
+      content: "";
+      pointer-events: none;
+    }
+
+    .season {
+      position: relative;
+
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      gap: clamp(17px, 3vw, 32px);
+
+      
+      scroll-margin-top: calc(var(--nav-height, 78px) + 22px);
+    }
+
+    .season-marker {
+      position: relative;
+      z-index: 1;
+
+      display: grid;
+      place-items: center;
+
+      width: 40px;
+      height: 40px;
+
+      color: #fff;
+      border: 1px solid rgba(232, 194, 125, 0.34);
+      border-radius: 50%;
+      background: #111115;
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .season-panel {
+      position: relative;
+      isolation: isolate;
+
+      min-width: 0;
+      overflow: hidden;
+
+      border: 1px solid rgba(255, 255, 255, 0.11);
+
+      background:
+        linear-gradient(115deg,
+          rgba(229, 28, 44, 0.045),
+          transparent 48%),
+        #141419;
+    }
+
+    .season-panel::after {
+      position: absolute;
+      z-index: -1;
+      top: -28px;
+      right: 8px;
+
+      color: rgba(255, 255, 255, 0.025);
+
+      font-family: var(--font-display, Impact, sans-serif);
+      font-size: clamp(110px, 16vw, 210px);
+      line-height: 1;
+
+      content: attr(data-season-number);
+      pointer-events: none;
+    }
+
+    .season-body {
+      position: relative;
+      padding: clamp(25px, 4vw, 45px);
+    }
+
+    .season-kicker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+
+      margin: 0 0 13px;
+
+      color: var(--gold, #e8c27d);
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .season-kicker::before {
+      width: 23px;
+      height: 2px;
+      background: var(--red, #e51c2c);
+      content: "";
+    }
+
+    .season-title {
+      max-width: 780px;
+      margin: 0;
+
+      color: #f7f5f4;
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: clamp(27px, 3.7vw, 43px);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1.25;
+    }
+
+    .season-subtitle {
+      margin: 11px 0 0;
+
+      color: #d8c5aa;
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      line-height: 1.6;
+      text-transform: uppercase;
+    }
+
+    .season-copy {
+      max-width: 860px;
+      margin-top: 24px;
+    }
+
+    .season-copy p {
+      margin: 0;
+
+      color: #c0bbc0;
+      font-size: 15px;
+      line-height: 1.98;
+    }
+
+    .season-copy p+p {
+      margin-top: 17px;
+    }
+
+    .season-copy strong {
+      color: #f3eff0;
+      font-weight: 700;
+    }
+
+    
+
+    .season-highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+
+      margin: 28px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .season-highlights li {
+      min-width: 0;
+      padding: 14px 15px;
+
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .highlight-label {
+      display: block;
+      margin-bottom: 5px;
+
+      color: var(--gold, #e8c27d);
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+
+    .highlight-text {
+      display: block;
+
+      color: #e5e0e2;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    
+
+    .season-memory {
+      position: relative;
+
+      margin: 26px 0 0;
+      overflow: hidden;
+
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #0c0c10;
+    }
+
+    .season-memory[hidden] {
+      display: none;
+    }
+
+    .season-memory img {
+      display: block;
+      width: 100%;
+      max-height: 480px;
+
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .season-memory figcaption {
+      padding: 12px 15px;
+
+      color: #aaa5ab;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    
+
+    .journey-other-side {
+      position: relative;
+      isolation: isolate;
+
+      display: grid;
+      grid-template-columns:
+        minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: clamp(30px, 5vw, 65px);
+
+      margin-top: clamp(90px, 11vw, 145px);
+      padding: clamp(26px, 4.5vw, 48px);
+
+      overflow: hidden;
+
+      border: 1px solid rgba(232, 194, 125, 0.18);
+
+      background:
+        radial-gradient(circle at 100% 0%,
+          rgba(229, 28, 44, 0.14),
+          transparent 40%),
+        #121216;
+    }
+
+    .journey-other-side h2 {
+      margin: 0;
+
+      color: #f7f5f4;
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: clamp(27px, 3.5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1.25;
+    }
+
+    .journey-other-side-copy p {
+      margin: 0;
+
+      color: #bcb7bc;
+      font-size: 15px;
+      line-height: 1.98;
+    }
+
+    .journey-other-side-copy p+p {
+      margin-top: 17px;
+    }
+
+    .journey-other-side-copy strong {
+      color: #f3eff0;
+    }
+
+    
+
+    .journey-thanks {
+      margin-top: clamp(90px, 11vw, 145px);
+    }
+
+    .journey-thanks-heading {
+      max-width: 760px;
+    }
+
+    .journey-thanks-copy {
+      max-width: 760px;
+      margin: 18px 0 0;
+
+      color: var(--muted, #aaa9b1);
+      line-height: 1.95;
+    }
+
+    .journey-thanks-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+
+      margin: 30px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .journey-thanks-list li {
+      padding: 17px 18px;
+
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: #141419;
+    }
+
+    .thanks-name {
+      display: block;
+
+      color: #f2eef0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .thanks-role {
+      display: block;
+      margin-top: 5px;
+
+      color: #aaa5ab;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    
+
+    .journey-ending-new {
+      max-width: 850px;
+      margin-top: clamp(100px, 12vw, 160px);
+      padding-left: clamp(20px, 3vw, 32px);
+
+      border-left: 2px solid var(--red, #e51c2c);
+    }
+
+    .journey-ending-new blockquote {
+      margin: 0;
+
+      color: #f8f6f5;
+
+      font-family: var(--font-heading, sans-serif);
+      font-size: clamp(26px, 4vw, 46px);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1.4;
+    }
+
+    .journey-ending-new>p:not(.eyebrow) {
+      max-width: 700px;
+      margin: 19px 0 0;
+
+      color: var(--muted, #aaa9b1);
+      line-height: 1.95;
+    }
+
+    .journey-ending-new .button-row {
+      margin-top: 28px;
+    }
+
+    
+
+    @media (max-width: 850px) {
+
+      .journey-intro-grid,
+      .journey-other-side {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .journey-hero {
+        min-height: 0;
+        padding-top: 145px;
+        padding-bottom: 70px;
+      }
+
+      .season-timeline {
+        gap: 22px;
+      }
+
+      .season-timeline::before {
+        left: 15px;
+      }
+
+      .season {
+        grid-template-columns: 32px minmax(0, 1fr);
+        gap: 14px;
+      }
+
+      .season-marker {
+        width: 32px;
+        height: 32px;
+        font-size: 9px;
+      }
+
+      .season-body {
+        padding: 23px 19px;
+      }
+
+      .season-highlights,
+      .journey-thanks-list {
+        grid-template-columns: 1fr;
+      }
+
+      .season-copy p,
+      .journey-other-side-copy p {
+        font-size: 14px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .season-navigation-list a {
+        transition: none;
+      }
+    }
+  </style> </head><body> <a class="skip-link" href="#main"> ข้ามไปยังเนื้อหาหลัก </a> <div class="page-loader" aria-hidden="true"><div class="loader-content"> <span class="loader-kicker"> A Personal Original </span> <strong class="loader-title"> HIGH SCHOOL <span>SEASON</span> </strong> <div class="loader-line"></div></div></div><nav class="navbar" aria-label="เมนูหลัก"><div class="nav-inner"> <a class="logo" href="index.html" aria-label="High School Season หน้าแรก"> <span class="logo-mark" aria-hidden="true"></span> <span class="logo-word"> HIGH SCHOOL <span>SEASON</span> </span> </a> <button class="menu-button" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="main-menu"> <span class="menu-icon" aria-hidden="true"></span> </button> <ul class="nav-links" id="main-menu"><li> <a href="index.html">Home</a> </li><li> <a href="playlist.html">Soundtrack</a> </li><li> <a href="manga.html">Archives</a> </li><li> <a href="journey.html" aria-current="page"> The Journey </a> </li><li> <a href="quotes.html">Legacy</a> </li><li> <a href="about.html">Credits</a> </li></ul></div></nav><header class="journey-hero"><div class="container journey-hero-content"><p class="eyebrow"> Chapter 03 · The Journey </p><h1 class="journey-hero-title"> Six years.<br> <span>More than one story.</span> </h1><p class="journey-hero-description"> จากเด็กคนหนึ่งในห้องเรียนออนไลน์ สู่การได้สร้างผลงานจริง ค้นพบโลกของ Cybersecurity เติบโตผ่านการวิจัยและการแข่งขัน และก้าวไปสู่บทใหม่ที่รออยู่หลังจบมัธยม </p><div class="journey-hero-meta" aria-label="ภาพรวมเส้นทาง"> <span>ม.1 — ม.6</span> <span>Technology</span> <span>Cybersecurity</span> <span>Research</span> <span>Growing Up</span> </div></div></header><main id="main"><section class="section"><div class="container"><div class="journey-intro-grid"><div class="journey-intro-copy"><p class="eyebrow"> A six-year story </p><h2 class="section-title"> ไม่ได้เริ่มต้น<br> จากการเป็นคนเก่ง </h2><p> เรื่องราวนี้ไม่ได้เริ่มจากเด็กที่ตั้งใจเรียนหรือรู้ตั้งแต่แรกว่า ตัวเองอยากเดินไปทางไหน แต่เริ่มจากการเรียนออนไลน์ในช่วงโควิด การไม่ส่งงาน และการใช้ชีวิตในแต่ละวันโดยยังไม่เห็นเป้าหมายชัดเจน </p><p> ตลอดหกปีต่อมา โอกาสจากอาจารย์ การได้ลงมือทำจริง ผู้คนที่พบระหว่างทาง และการเรียนรู้จากทั้งความสำเร็จและความพ่ายแพ้ ค่อย ๆ เปลี่ยนความสนใจเล็ก ๆ ให้กลายเป็นเส้นทางที่อยากเดินต่อ </p><p> หน้านี้บันทึกทั้งความก้าวหน้าและช่วงเวลาที่ไม่ง่าย เพราะเรื่องราวของชีวิตมัธยมไม่ได้มีเพียงด้านเดียว </p></div><aside class="journey-intro-note"> <span class="journey-intro-note-label"> The premise </span> <blockquote> “จากวันที่ยังไม่รู้ว่าจะเริ่มตรงไหน สู่วันที่ได้เลือกเส้นทางของตัวเอง” </blockquote><p> หกปีของโอกาส การลงมือทำ และการเติบโต ที่ไม่ได้เกิดขึ้นเพียงลำพัง </p></aside></div><nav class="season-navigation" aria-label="เลือกช่วงชั้นในเรื่องราว"> <span class="season-navigation-label"> Select a episode </span> <ul class="season-navigation-list"><li><a href="#m1">ม.1</a></li><li><a href="#m2">ม.2</a></li><li><a href="#m3">ม.3</a></li><li><a href="#m4">ม.4</a></li><li><a href="#m5">ม.5</a></li><li><a href="#m6">ม.6</a></li></ul></nav><div class="season-timeline"><article class="season" id="m1"><div class="season-marker" aria-hidden="true"> 01 </div><div class="season-panel" data-season-number="01"><div class="season-body"><p class="season-kicker"> EPISODE 01 · มัธยมศึกษาปีที่ 1 </p><h2 class="season-title"> จุดเริ่มต้นที่ยังมองไม่เห็นปลายทาง </h2><p class="season-subtitle"> Online classrooms · The beginning </p><div class="season-copy"><p> ชีวิตมัธยมเริ่มขึ้นในช่วงการระบาดของโควิด เมื่อห้องเรียนส่วนใหญ่ย้ายมาอยู่บนหน้าจอ ตอนนั้นผมเป็นเด็กที่ทั้งขี้เกียจและเกเร ไม่ค่อยเรียน ไม่ส่งงาน และยังไม่ได้จริงจังกับการเรียนเท่าไรนัก </p><p> หากมองย้อนกลับไป ม.1 อาจไม่ใช่ปีที่เต็มไปด้วยผลงาน แต่เป็นจุดเริ่มต้นของเรื่องทั้งหมด ก่อนที่โอกาสในปีต่อ ๆ มาจะค่อย ๆ พาให้ผมเห็นว่า ตัวเองสามารถเรียนรู้และเปลี่ยนแปลงได้มากเพียงใด </p></div><ul class="season-highlights"><li> <span class="highlight-label"> Setting </span> <span class="highlight-text"> เรียนออนไลน์ในช่วงโควิด </span> </li><li> <span class="highlight-label"> Starting point </span> <span class="highlight-text"> จุดเริ่มต้นก่อนค้นพบเป้าหมายของตัวเอง </span> </li></ul></div></div></article><article class="season" id="m2"><div class="season-marker" aria-hidden="true"> 02 </div><div class="season-panel" data-season-number="02"><div class="season-body"><p class="season-kicker"> EPISODE 02 · มัธยมศึกษาปีที่ 2 </p><h2 class="season-title"> โปรเจกต์แรกที่ออกไปสู่โลกจริง </h2><p class="season-subtitle"> First real project · A chance to build </p><div class="season-copy"><p> ในปีนี้ ผมได้รับความอนุเคราะห์จาก <strong>อาจารย์ณัชญ์สรัล ณัฐนันท์ธร</strong> ให้เข้าร่วมการแข่งขันโครงงานคอมพิวเตอร์ ในงานศิลปหัตถกรรม </p><p> นั่นเป็นครั้งแรกในชีวิตที่ได้ทำโปรเจกต์จริง โดยคิดถึงการนำไปให้ผู้คนใช้งานจริง และให้ระบบสามารถทำงานได้ในสภาพแวดล้อมจริง ไม่ได้หยุดอยู่เพียงงานทดลองบนเครื่องของตัวเอง </p><p> ในตอนนั้น การนำผลงานขึ้นระบบยังใช้วิธีอัปโหลดผ่าน <strong>FTP</strong> โดยมี <strong>อาจารย์พีระพงษ์ ปรีดาชม</strong> ช่วยจัดการด้านโครงสร้างพื้นฐานให้ เป็นจุดเริ่มต้นที่ทำให้ได้เห็นภาพของการสร้างระบบ ตั้งแต่การพัฒนาไปจนถึงการนำไปใช้งาน </p></div><ul class="season-highlights"><li> <span class="highlight-label"> First opportunity </span> <span class="highlight-text"> แข่งขันโครงงานคอมพิวเตอร์ในงานศิลปหัตถกรรม </span> </li><li> <span class="highlight-label"> First deployment </span> <span class="highlight-text"> นำโปรเจกต์ขึ้นใช้งานผ่าน FTP </span> </li><li> <span class="highlight-label"> Project guidance </span> <span class="highlight-text"> อ.ณัชญ์สรัล ณัฐนันท์ธร </span> </li><li> <span class="highlight-label"> Infrastructure </span> <span class="highlight-text"> อ.พีระพงษ์ ปรีดาชม </span> </li></ul></div></div></article><article class="season" id="m3"><div class="season-marker" aria-hidden="true"> 03 </div><div class="season-panel" data-season-number="03"><div class="season-body"><p class="season-kicker"> EPISODE 03 · มัธยมศึกษาปีที่ 3 </p><h2 class="season-title"> วันที่ได้พบเส้นทาง Cybersecurity </h2><p class="season-subtitle"> First cyber competition · Bootcamp · Community </p><div class="season-copy"><p> ม.3 เป็นช่วงที่ได้พบกับ <strong>อาจารย์ตุลวัตร ชุณห์วิจิตรา</strong> และเริ่มก้าวเข้าสู่วงการไซเบอร์อย่างจริงจัง รวมถึงได้เข้าร่วมการแข่งขัน <strong>Thailand Cyber Top Talent</strong> เป็นครั้งแรก </p><p> อีกจุดเปลี่ยนสำคัญคือการได้เข้าร่วม <strong>RPCA UNICEF Cybersecurity Bootcamp</strong> ซึ่งจัดโดย <strong>อาจารย์วงศ์ยศ เกิดศรี</strong> ค่ายครั้งนั้นทำให้ผมตัดสินใจจริงจังกับสาย Cybersecurity อย่างแน่วแน่มากขึ้น </p><p> ระหว่างค่าย ผมยังได้พบรุ่นพี่หลายคน ที่ช่วยเปิดประสบการณ์และมุมมองใหม่ ๆ เกี่ยวกับเทคโนโลยีสารสนเทศ หลังจากกลับมาโรงเรียน จึงเริ่มเปิด <strong>ชุมนุมไซเบอร์</strong> โดยในปีแรกมีสมาชิกรวมกันทั้งหมด 4 คน และมีรุ่นพี่ร่วมเป็นสมาชิกด้วย </p></div><ul class="season-highlights"><li> <span class="highlight-label"> First competition </span> <span class="highlight-text"> Thailand Cyber Top Talent ครั้งแรก </span> </li><li> <span class="highlight-label"> Turning point </span> <span class="highlight-text"> RPCA UNICEF Cybersecurity Bootcamp </span> </li><li> <span class="highlight-label"> Community </span> <span class="highlight-text"> เริ่มชุมนุมไซเบอร์ สมาชิกปีแรกรวม 4 คน </span> </li><li> <span class="highlight-label"> Direction </span> <span class="highlight-text"> เริ่มจริงจังกับเส้นทาง Cybersecurity </span> </li></ul></div></div></article><article class="season" id="m4"><div class="season-marker" aria-hidden="true"> 04 </div><div class="season-panel" data-season-number="04"><div class="season-body"><p class="season-kicker"> EPISODE 04 · มัธยมศึกษาปีที่ 4 </p><h2 class="season-title"> ปีแห่งการเติบโตแบบก้าวกระโดด </h2><p class="season-subtitle"> Research · Olympiad · Cyber champion </p><div class="season-copy"><p> ม.4 เป็นปีที่ได้พบกับ <strong>อาจารย์ณัฐพล บัวอุไร</strong> และเริ่มเข้าสู่เส้นทางการวิจัยในระดับชาติ รวมถึงได้เข้าร่วมการแข่งขัน <strong>NSC</strong> เป็นครั้งแรก </p><p> ในปีเดียวกัน ผมได้พบกับ <strong>อาจารย์สมโชค เรืองอิทธินันท์</strong> หัวหน้าภาควิชาวิทยาการคอมพิวเตอร์ มหาวิทยาลัยเกษตรศาสตร์ ซึ่งเป็นอีกโอกาสสำคัญที่ทำให้ได้เข้าสู่การวิจัย ทางเทคโนโลยีสารสนเทศและวิทยาการข้อมูลขั้นสูง จนมีผลงานตีพิมพ์ในการประชุมวิชาการนานาชาติครั้งแรก และเป็น <strong>paper ฉบับแรก</strong> ของผม </p><p> ด้านคอมพิวเตอร์โอลิมปิก ผมผ่านการคัดเลือก <strong>สอวน. คอมพิวเตอร์ ค่าย 1, 2 และ 3</strong> และได้รับเลือกเป็นผู้แทนศูนย์เข้าร่วมการแข่งขัน คอมพิวเตอร์โอลิมปิกระดับชาติ โดยภาควิชาวิทยาการคอมพิวเตอร์และสารสนเทศ มหาวิทยาลัยเทคโนโลยีพระจอมเกล้าพระนครเหนือ </p><p> อีกหนึ่งความทรงจำสำคัญคือการเป็นหัวหน้าทีม ในการแข่งขัน <strong>RTARF Cyber Warrior Contest</strong> และนำทีมคว้ารางวัลชนะเลิศระดับมัธยม ในปีแรกที่มีการเพิ่มการแข่งขันระดับมัธยมเข้ามา </p></div><ul class="season-highlights"><li> <span class="highlight-label"> Research </span> <span class="highlight-text"> เริ่มแข่งขัน NSC และตีพิมพ์ paper นานาชาติฉบับแรก </span> </li><li> <span class="highlight-label"> Olympiad </span> <span class="highlight-text"> สอวน. คอมพิวเตอร์ ค่าย 1–3 และผู้แทนศูนย์ </span> </li><li> <span class="highlight-label"> Leadership </span> <span class="highlight-text"> หัวหน้าทีม RTARF Cyber Warrior Contest </span> </li><li> <span class="highlight-label"> Achievement </span> <span class="highlight-text"> ชนะเลิศระดับมัธยมในปีแรกที่เปิดระดับนี้ </span> </li></ul></div></div></article><article class="season" id="m5"><div class="season-marker" aria-hidden="true"> 05 </div><div class="season-panel" data-season-number="05"><div class="season-body"><p class="season-kicker"> EPISODE 05 · มัธยมศึกษาปีที่ 5 </p><h2 class="season-title"> ปีที่ได้เรียนรู้ชีวิตในสังคม </h2><p class="season-subtitle"> Internship · Society · A different kind of growth </p><div class="season-copy"><p> หลังจาก ม.4 ซึ่งเป็นปีแห่งการเติบโตด้านวิชาการ การวิจัย และการแข่งขันอย่างก้าวกระโดด ม.5 เป็นปีที่ผมออกมาใช้ชีวิต ในอีกมุมหนึ่งมากขึ้น ผมไม่ได้เก็บตัวหรือหมกมุ่นอยู่กับเทคโนโลยี เท่าเดิม แต่ได้เข้าไปเป็นส่วนหนึ่งของสังคมอย่างจริงจัง และใช้เวลาทำความรู้จักผู้คนรอบตัวมากขึ้น </p><p> การได้เข้าไปอยู่ในสังคมด้วยตัวเองทำให้ผมเห็นทั้งมิตรภาพ ช่วงเวลาที่มีความหมาย และความจริงบางด้านที่ไม่เคยมองเห็นมาก่อน บางประสบการณ์ทำให้ผมเสียใจอย่างมาก แต่ก็ทำให้เข้าใจผู้คน ความสัมพันธ์ และสังคมที่ตัวเองอยู่ ชัดเจนขึ้นกว่าเดิม </p><p> ในปีเดียวกัน ผมได้ฝึกงานพัฒนาระบบเว็บไซต์ให้ <strong>โรงพยาบาลกลาง สำนักการแพทย์ กรุงเทพมหานคร</strong> เป็นอีกโอกาสที่ทำให้ได้สัมผัสการทำงานจริง และเรียนรู้ว่านอกเหนือจากความสามารถทางเทคนิคแล้ว การทำงานร่วมกับผู้คนและการเข้าใจบริบทของสังคม ก็เป็นส่วนสำคัญของการเติบโตเช่นกัน </p><p> แม้การแข่งขันจะไม่ใช่สิ่งที่ครอบครองเวลาทั้งหมดเหมือนในบางช่วง ผมยังได้เข้าร่วม <strong>RTARF Cyber Warrior Contest</strong> ในฐานะลูกทีม ทีมของเราได้อันดับ 2 โดยตามหลังทีมตัวแทนจาก <strong>US Cyber Command</strong> เพียง 1 คะแนน ขณะที่คะแนนของทีมห่างจากอันดับสามในระดับหลักพันคะแนน </p><p> นอกจากนี้ ผมยังได้รับเลือกเป็นผู้แทนศูนย์ ในสาขาคอมพิวเตอร์อีกหนึ่งครั้ง ม.5 จึงเป็นปีที่ผมไม่ได้เรียนรู้ เพียงว่าจะสร้างผลงานหรือแข่งขันอย่างไร แต่ได้เรียนรู้ด้วยว่าการอยู่ร่วมกับผู้คนและการทำความเข้าใจสังคม อาจซับซ้อนและส่งผลต่อความรู้สึกของเรามากเพียงใด </p></div><ul class="season-highlights"><li> <span class="highlight-label"> Life beyond technology </span> <span class="highlight-text"> เปิดพื้นที่ให้ตัวเองได้ใช้ชีวิตและเรียนรู้สังคมมากขึ้น </span> </li><li> <span class="highlight-label"> Internship </span> <span class="highlight-text"> ฝึกงานพัฒนาระบบเว็บไซต์ให้โรงพยาบาลกลาง </span> </li><li> <span class="highlight-label"> Cyber competition </span> <span class="highlight-text"> อันดับ 2 RTARF Cyber Warrior Contest ตามหลังอันดับหนึ่งเพียง 1 คะแนน </span> </li><li> <span class="highlight-label"> Olympiad </span> <span class="highlight-text"> ได้รับเลือกเป็นผู้แทนศูนย์สาขาคอมพิวเตอร์อีกครั้ง </span> </li></ul></div></div></article><article class="season" id="m6"><div class="season-marker" aria-hidden="true"> 06 </div><div class="season-panel" data-season-number="06"><div class="season-body"><p class="season-kicker"> EPISODE 06 · มัธยมศึกษาปีที่ 6 </p><h2 class="season-title"> เมื่อไฟลุกโชนอีกครั้ง </h2><p class="season-subtitle"> Research · Leadership · Choosing my own space </p><div class="season-copy"><p> หลังจากได้เข้าไปใช้ชีวิตและเรียนรู้สังคมอย่างจริงจังใน ม.5 ม.6 เป็นปีที่ผมเลือกกลับมาเก็บตัวในโรงเรียนมากกว่าเดิม ไม่ใช่เพราะผมไม่ต้องการพบเจอผู้คนอีกต่อไป แต่เพราะประสบการณ์ที่ผ่านมา ทำให้ผมเข้าใจด้านที่มืดมนของสังคมที่ตัวเองอยู่มากขึ้น และเริ่มเลือกพื้นที่ที่รู้สึกปลอดภัยให้กับตัวเอง </p><p> การเก็บตัวในโรงเรียนไม่ได้หมายความว่าผมตัดขาดจากโลกภายนอก เมื่อต้องออกไปทำกิจกรรมหรือพบปะผู้คนนอกโรงเรียน ผมยังสามารถใช้ชีวิตและทำงานร่วมกับผู้อื่นได้ตามปกติ เพียงแต่ในพื้นที่ที่เคยทำให้รู้สึกเจ็บปวด ผมเลือกวางระยะห่างให้ตัวเองมากขึ้นกว่าเดิม </p><p> ในขณะเดียวกัน ไฟในการเรียนรู้และสร้างผลงานก็กลับมาลุกโชนอีกครั้ง ผมมีผลงานตีพิมพ์ในการประชุมวิชาการนานาชาติอีกครั้ง และกลับมารับบทบาทหัวหน้าทีมสำหรับการแข่งขัน <strong>RTARF Cyber Warrior Contest</strong> </p><p> ครั้งนี้ ทีมของเราคว้ารางวัลชนะเลิศ และเอาชนะ <strong>Loyola Blakefield</strong> ซึ่งเป็นอดีตแชมป์จากปีก่อนหน้าได้ นอกจากนี้ ผมยังได้รับรางวัลรองชนะเลิศจาก <strong>LoC AI x Cybersecurity Hackathon</strong> </p><p> ปลายทางของชีวิตมัธยมยังมาพร้อมโอกาสครั้งใหม่: ผมได้รับ <strong>ทุน 90%</strong> สำหรับหลักสูตร <strong>Cybersecurity ที่ Harbour.Space@UTCC</strong> และได้รับการตอบรับเข้าศึกษาเป็นตัวจริงจากทุกแห่งที่ยื่นสมัคร ด้วยผลงานและประสบการณ์ที่ค่อย ๆ สะสมมาตลอดหลายปี </p><p> สำหรับผม ความสำเร็จเหล่านี้ไม่ได้เกิดขึ้นในปีสุดท้ายเพียงปีเดียว แต่เชื่อมต่อมาจากโอกาสแรกใน ม.2 จุดเปลี่ยนใน ม.3 การเติบโตใน ม.4 และบทเรียนชีวิตที่ได้รับใน ม.5 รวมถึงการเรียนรู้ที่จะรักษาพื้นที่และเดินต่อในแบบของตัวเอง </p></div><ul class="season-highlights"><li> <span class="highlight-label"> Personal space </span> <span class="highlight-text"> เลือกวางระยะห่างและรักษาพื้นที่ของตัวเองในโรงเรียน </span> </li><li> <span class="highlight-label"> Research </span> <span class="highlight-text"> ตีพิมพ์ผลงานในการประชุมวิชาการนานาชาติอีกครั้ง </span> </li><li> <span class="highlight-label"> Team captain </span> <span class="highlight-text"> นำทีมชนะเลิศ RTARF Cyber Warrior Contest และเอาชนะอดีตแชมป์จากปีก่อน </span> </li><li> <span class="highlight-label"> Hackathon </span> <span class="highlight-text"> รองชนะเลิศ LoC AI x Cybersecurity Hackathon </span> </li><li> <span class="highlight-label"> Next chapter </span> <span class="highlight-text"> ทุน 90% หลักสูตร Cybersecurity ที่ Harbour.Space@UTCC </span> </li><li> <span class="highlight-label"> University admissions </span> <span class="highlight-text"> ได้รับการตอบรับเป็นตัวจริงจากทุกแห่งที่ยื่นสมัคร </span> </li></ul></div></div></article></div><section class="journey-other-side"><div><p class="eyebrow"> Beyond the achievements </p><h2> อีกด้านของ<br> เรื่องราวเดียวกัน </h2></div><div class="journey-other-side-copy"><p> ตลอดการเดินทาง ผมได้รับโอกาส สร้างผลงาน และมีช่วงเวลาที่น่าภูมิใจ แต่ในขณะเดียวกัน ประสบการณ์ในสังคมโรงเรียนก็ไม่ได้ง่ายเสมอไป การได้เข้าไปเป็นส่วนหนึ่งของสังคมอย่างจริงจังใน ม.5 ทำให้ผมเห็นทั้งด้านที่งดงามและด้านที่ทำให้เสียใจอย่างมาก </p><p> ความรู้สึกเหมือนเป็นคนแปลกหน้าในบางสังคมค่อย ๆ สะสม จนบางวันการอยู่ในห้องเรียนกลายเป็นความเหนื่อยล้า ตั้งแต่ก้าวแรกที่เดินเข้าไปจนถึงก้าวสุดท้ายที่เดินออกมา ประสบการณ์เหล่านั้นเป็นส่วนหนึ่งที่ทำให้ผมเลือกเก็บตัว และวางระยะห่างในโรงเรียนมากขึ้นเมื่อถึง ม.6 </p><p> <strong>ความสำเร็จไม่ได้ทำให้ความเจ็บปวดหายไป</strong> และความเจ็บปวดก็ไม่ได้ลบคุณค่าของโอกาสหรือสิ่งดี ๆ ที่ผมได้รับ ทั้งสองด้านเกิดขึ้นร่วมกัน และต่างเป็นส่วนหนึ่ง ของเรื่องราวที่ผมอยากบันทึกไว้อย่างซื่อตรง </p><p> เพลง เกม เรื่องราวที่ชอบ และเพื่อนแท้ไม่กี่คนที่คอยอยู่เคียงข้าง จึงเป็นสิ่งสำคัญระหว่างทาง เช่นเดียวกับพื้นที่นอกโรงเรียน ที่ผมยังสามารถออกไปพบผู้คน ทำกิจกรรม และเป็นตัวเองได้ตามปกติ </p></div></section><section class="journey-thanks"><div class="journey-thanks-heading"><p class="eyebrow"> The people who opened doors </p><h2 class="section-title"> ไม่มีเส้นทางไหน<br> เกิดขึ้นเพียงลำพัง </h2><p class="journey-thanks-copy"> ทุกโอกาสมีผู้คนอยู่เบื้องหลัง ขอขอบคุณอาจารย์ รุ่นพี่ เพื่อนร่วมทีม และทุกคน ที่ให้โอกาส แบ่งปันประสบการณ์ และร่วมเป็นส่วนหนึ่งของการเดินทางนี้ </p></div><ul class="journey-thanks-list"><li> <span class="thanks-name"> อ.ณัชญ์สรัล ณัฐนันท์ธร </span> <span class="thanks-role"> โอกาสเริ่มต้นโครงงานคอมพิวเตอร์ใน ม.2 </span> </li><li> <span class="thanks-name"> อ.พีระพงษ์ ปรีดาชม </span> <span class="thanks-role"> การสนับสนุนด้านโครงสร้างพื้นฐานของโปรเจกต์ </span> </li><li> <span class="thanks-name"> อ.ตุลวัตร ชุณห์วิจิตรา </span> <span class="thanks-role"> จุดเริ่มต้นของการเข้าสู่เส้นทางไซเบอร์ใน ม.3 </span> </li><li> <span class="thanks-name"> อ.วงศ์ยศ เกิดศรี </span> <span class="thanks-role"> ผู้จัด RPCA UNICEF Cybersecurity Bootcamp </span> </li><li> <span class="thanks-name"> อ.ณัฐพล บัวอุไร </span> <span class="thanks-role"> จุดเริ่มต้นของเส้นทางวิจัยและการแข่งขัน NSC </span> </li><li> <span class="thanks-name"> อ.สมโชค เรืองอิทธินันท์ </span> <span class="thanks-role"> โอกาสในการเรียนรู้และทำวิจัยด้านเทคโนโลยีสารสนเทศและวิทยาการข้อมูล </span> </li><li> <span class="thanks-name"> รุ่นพี่และสมาชิกชุมนุมไซเบอร์ </span> <span class="thanks-role"> ประสบการณ์ มุมมอง และการเริ่มต้นชุมชนเล็ก ๆ ร่วมกัน </span> </li><li> <span class="thanks-name"> เพื่อนร่วมทีมและผู้ร่วมเดินทาง </span> <span class="thanks-role"> ทุกการแข่งขัน ทุกบทเรียน และทุกช่วงเวลาที่ผ่านมาด้วยกัน </span> </li></ul></section><div class="journey-ending-new"><p class="eyebrow"> The next chapter </p><blockquote> “หกปีที่ผ่านมาไม่ได้มีแค่ความสำเร็จ หรือความเจ็บปวดเพียงอย่างเดียว แต่มันคือทุกเรื่องราวที่พาผมมาถึงตรงนี้” </blockquote><p> High School Season อาจกำลังเดินทางมาถึง End Credits แต่สิ่งที่ได้เรียนรู้ ผู้คนที่เคยพบ และความตั้งใจที่จะเติบโตต่อไป จะยังเป็นส่วนหนึ่งของเรื่องราวบทใหม่เสมอ </p><div class="button-row"> <a class="btn btn-primary" href="playlist.html"> Listen to the soundtrack </a> <a class="btn btn-secondary" href="about.html"> Watch end credits <span aria-hidden="true">→</span> </a> </div></div></div></section></main><footer class="footer"><div class="container footer-inner"> <span> High School Season · The Journey </span> <a href="about.html"> Next: End Credits → </a> </div></footer> <script src="js/main.js"></script> </body></html>
